@@ -1,3 +1,68 @@
+# Downloading translations
+
+## "No keys for export"
+
+### Typical symptom
+
+```
+Starting download from Lokalise
+Error: download failed: fetch bundle: request (attempt 1): No keys for export with current export settings
+Error: lokalise_download script failed with exit code 1
+```
+
+### Most likely cause
+
+Based on your current download settings, the Lokalise API cannot find any keys to include in the bundle. In other words, there is nothing to download. This usually happens when:
+
+- You request a specific file format (using the `file_format` input), but no keys for this format can be found.
+- You filter keys by some condition (for example, by tag), but the resulting set is empty.
+
+### How to fix
+
+There are two main areas to check.
+
+#### 1. Platforms and file formats
+
+First, check [platforms](https://docs.lokalise.com/en/articles/1400489-keys-and-platforms) assigned to your keys in Lokalise and make sure the requested file format is connected to that platform.
+
+Examples:
+
+- If you request the `json` file format, only keys assigned to the _Web_ platform will be downloaded.
+- If you request `strings`, only keys assigned to the _iOS_ platform will be included in the bundle.
+
+If no keys are assigned to the platform required by the chosen file format, the bundle will be empty.
+
+To fix this:
+
+- Assign the corresponding platforms to the relevant keys (via key editor or bulk actions) and re-run the action.
+- Alternatively, for testing, you can set `"all_platforms": true` in `additional_params` to include all keys regardless of platform (not recommended for regular production usage).
+
+#### 2. Filters in your export settings
+
+Next, check if any filtering is configured.
+
+- **Filtering by tag.**
+  + If the `skip_include_tags` input is **not** set to `true`, the action will filter keys by the tag named after the triggering branch on GitHub.  
+  + If the `additional_params` input contains the `include_tags` param (and `skip_include_tags` is disabled), filtering happens by the tags listed there.  
+  [Learn more in the readme](https://github.com/lokalise/lokalise-pull-action?tab=readme-ov-file#tags-and-branch-context).
+
+- **Filtering by other criteria.** Typically this is configured via `additional_params`. Watch for params like:
+  + `"export_empty_as": "skip"`
+  + `filter_data`
+  + `filter_langs`
+  + other `filter_*` or `include_*` / `exclude_*` options.
+
+If filtering is enabled, try to disable it temporarily:
+
+- Comment out any filtering-related params in `additional_params`.
+- Set `skip_include_tags: true`.
+
+Then re-run the action. If the download **succeeds** without filters, you’ve confirmed the issue is caused by your filters. Re-enable them one by one and re-run to identify which specific filter is excluding all keys.
+
+## No changes detected
+
+It's recommended to manually check the download bundle on Lokalise. To achieve that, open your Lokalise project, proceed to More - Activity, and find the finished process in the list. Click More and then Download. The archive with all translations will be downloaded on your PC. Carefully check the bundle structure, folder and file naming. Make sure it corresponds to your project structure on GitHub.
+
 # Authorization/Authentication
 
 ## "Forbidden" when downloading translations
