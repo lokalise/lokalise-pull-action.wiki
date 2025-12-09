@@ -1,6 +1,40 @@
 # Authorization/Authentication
 
-## Bad credentials when creating/updating PR
+## "Invalid X-Api-Token header" when downloading translations
+
+**Typical symptom:**
+
+```
+Starting download from Lokalise
+Error: download failed: fetch bundle: request (attempt 1): Invalid `X-Api-Token` header
+Error: lokalise_download script failed with exit code 1
+```
+
+**Most likely cause:**
+
+Your [Lokalise API token](https://docs.lokalise.com/en/articles/1929556-api-and-ota-tokens#h_53740da0eb) passed via the `api_token` input is either:
+
+- missing required permissions,
+- passed incorrectly from your secrets,
+- expired or revoked.
+
+**How to fix:**
+
+- Make sure your Lokalise API token has at least **read** permissions.
+- API tokens are **per-user**, so verify that the user who generated this token has the required [project permissions](https://docs.lokalise.com/en/articles/1400623-contributors#h_afc74009aa). They must have at least **Download files** permission.
+- Store the token in repo/org secrets and pass it like this:
+
+```yaml
+api_token: ${{ secrets.LOKALISE_API_TOKEN }}
+```
+
+- Double-check that:
+  + The token belongs to a contributor that has access to the target Lokalise project.
+  + The token is not revoked.
+  + You're not passing an OTA token by mistake. OTA token are used for a different feature and they're created in the Lokalise project settings. API tokens are created under the personal profile.
+  + You didn’t accidentally paste extra spaces or quotes into the secret value.
+
+## "Bad credentials" when creating/updating PR
 
 **Typical symptom:**
 
@@ -14,14 +48,13 @@ Error: Process completed with exit code 1.
 
 You’re using a custom personal access token (`custom_github_token` input) that is either:
 
-- missing required permissions, or
-- passed incorrectly from your secrets.
+- missing required permissions,
+- passed incorrectly from your secrets,
+- expired or has been revoked
 
 **How to fix:**
 
-- Make sure your PAT is configured with read and write access to:
-  + Contents
-  + Pull requests
+- Make sure your PAT is configured with read and write access to: Contents and Pull requests within your repo.
   + _For fine-grained tokens, these are separate resources in the repo permissions UI. For classic tokens, this usually means the repo scope._
 - Store the token in your repo or org secrets, and pass it like this:
 
