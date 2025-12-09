@@ -1,5 +1,69 @@
 # Downloading translations
 
+## No changes detected
+
+### Typical symptom
+
+```
+Downloading translation files from Lokalise...
+Starting download from Lokalise
+Download complete! Detecting changed files...
+No changes detected in translation files.
+```
+
+### Most likely cause
+
+There are two main causes:
+
+- The action simply does not find any changes because the downloaded translations are identical to the ones already present in the repo.
+- The action cannot properly compare changes due to misconfiguration and reports no changes. This usually happens when translations are extracted into unexpected locations and there is nothing to compare against.
+
+### How to fix
+
+#### Check the bundle structure
+
+First, it’s recommended to manually inspect the download bundle on Lokalise:
+
+1. Open your Lokalise project.
+2. Go to **More → Activity**.
+3. Find the finished download process in the list.
+4. Click **More → Download** to get the archive with all translations.
+
+Carefully check:
+
+- **Overall bundle structure**  
+  Make sure it matches your project structure on GitHub.  
+  Are there any unexpected nested directories? Any intermediate folders missing?  
+  For example, if your translations are stored in `public/locales/en` on GitHub, the same folder must be present in the bundle.
+- **Folder and file naming**  
+  Are there any unexpected characters in names? Are any files missing?
+
+Also make sure you’re assigning filenames to your keys on Lokalise correctly, as explained in the [README](https://github.com/lokalise/lokalise-pull-action?tab=readme-ov-file#filenames-and-directory-structure). **Issues with bundle structure and filenames are the most common cause of this problem.**
+
+#### Check important action inputs
+
+- **`translations_path`** — This must contain one or more paths to your translation directories **without** filenames or `%LANG_ISO%` placeholders (those are replaced with locale codes by Lokalise during download). Translations are always extracted from the archive into the repo root, then placed according to the bundle structure. For example, if the download bundle contains the file `pub/i18n/en/en.json` but `translations_path` does **not** include `pub/i18n/en`, the action will not scan this directory and will not detect any changes.
+- **`flat_naming`** — If your translation files are **not** separated by locale folders (e.g. `locales/en.json` instead of `locales/en/file.json`), you must set this input to `true`. By default this is disabled (`false`).
+- **`file_ext`** — Try explicitly setting the file extensions to look for, e.g.:
+
+```yaml
+file_ext: json
+```
+
+- **`skip_original_filenames`** — Enable this only if you don’t want to use the original filenames assigned to translation keys on Lokalise.  
+When enabled:
+  + All translations are grouped into files named after locale codes (`en`, `fr`, `de`, etc.).
+  + Files are downloaded into the repo root by default.
+  + If you want to adjust the download location, set the `"directory_prefix"` param in `additional_params`. For example:
+
+```yaml
+# This will place the downloaded translations into the locales/ folder.
+additional_params: >
+  {
+    "directory_prefix": "locales/"
+  }
+```
+
 ## "No keys for export"
 
 ### Typical symptom
@@ -58,10 +122,6 @@ If filtering is enabled, try to disable it temporarily:
 - Set `skip_include_tags: true`.
 
 Then re-run the action. If the download **succeeds** without filters, you’ve confirmed the issue is caused by your filters. Re-enable them one by one and re-run to identify which specific filter is excluding all keys.
-
-## No changes detected
-
-It's recommended to manually check the download bundle on Lokalise. To achieve that, open your Lokalise project, proceed to More - Activity, and find the finished process in the list. Click More and then Download. The archive with all translations will be downloaded on your PC. Carefully check the bundle structure, folder and file naming. Make sure it corresponds to your project structure on GitHub.
 
 # Authorization/Authentication
 
