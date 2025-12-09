@@ -1,5 +1,29 @@
 # Authorization/Authentication
 
+## "Forbidden" when downloading translations
+
+**Typical symptom:**
+
+```
+Starting download from Lokalise
+Error: download failed: fetch bundle: request (attempt 1): Forbidden
+Error: lokalise_download script failed with exit code 1
+```
+
+**Most likely cause:**
+
+Your Lokalise `project_id` input is empty, malformed, or passed incorrectly (for example, a wrong secret/reference, missing quotes, or an unintended newline).
+
+**How to fix:**
+
+- Verify that your Lokalise project ID is correct and contains no typos, spaces, or hidden characters. You can find the ID in the [project settings](https://docs.lokalise.com/en/articles/2136085-project-settings#general).
+- Make sure you’re passing the project ID through secrets/variables correctly.
+- If you're using [Lokalise branching](https://docs.lokalise.com/en/articles/3391861-project-branching), the branch name must be appended using the `PROJECT_ID:BRANCH` format:
+
+```yaml
+project_id: "123.abc:develop"
+```
+
 ## "Invalid X-Api-Token header" when downloading translations
 
 **Typical symptom:**
