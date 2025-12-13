@@ -45,7 +45,7 @@ Also make sure you’re assigning filenames to your keys on Lokalise correctly, 
 
 #### Check important action inputs
 
-- **`translations_path`** — This must contain one or more paths to your translation directories **without** filenames or `%LANG_ISO%` placeholders (those are replaced with locale codes by Lokalise during download). Translations are always extracted from the archive into the repo root, then placed according to the bundle structure. For example, if the download bundle contains the file `pub/i18n/en/en.json` but `translations_path` does **not** include `pub/i18n/en`, the action will not scan this directory and will not detect any changes.
+- **`translations_path`** — This must contain one or more paths to your translation directories **without** filenames or `%LANG_ISO%` placeholders (those are replaced with locale codes by Lokalise during download). Translations are always extracted from the archive into the repo root, then placed according to the bundle structure. For example, if the download bundle contains the file `pub/i18n/en/en.json` but `translations_path` does **not** include `pub/i18n`, the action will not scan this directory and will not detect any changes.
 - **`flat_naming`** — If your translation files are **not** separated by locale folders (e.g. `locales/en.json` instead of `locales/en/file.json`), you must set this input to `true`. By default this is disabled (`false`).
 - **`file_ext`** — Try explicitly setting the file extensions to look for, e.g.:
 
