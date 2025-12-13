@@ -128,15 +128,15 @@ Then re-run the action. If the download **succeeds** without filters, you’ve c
 
 ## I'm using Gettext (PO) and the PR is opened when only revisition date is changed
 
-**Typical symptom:**
+### Typical symptom
 
 You are using Gettext (PO files), the action opens pull requests when no translations have been changed and the only difference is the "revision date".
 
-**Most likely cause:**
+### Most likely cause
 
 The action cannot "understand" if the change is relevant or not. Once the file is changed, it will be added to a PR, even if the translations are not modified.
 
-**How to fix:**
+### How to fix
 
 Please [refer to the following discussion](https://github.com/lokalise/lokalise-pull-action/issues/9#issuecomment-2578225342) to find a potential solution.
 
@@ -144,7 +144,7 @@ Please [refer to the following discussion](https://github.com/lokalise/lokalise-
 
 ## "Forbidden" when downloading translations
 
-**Typical symptom:**
+### Typical symptom
 
 ```
 Starting download from Lokalise
@@ -152,11 +152,11 @@ Error: download failed: fetch bundle: request (attempt 1): Forbidden
 Error: lokalise_download script failed with exit code 1
 ```
 
-**Most likely cause:**
+### Most likely cause
 
 Your Lokalise `project_id` input is empty, malformed, or passed incorrectly (for example, a wrong secret/reference, missing quotes, or an unintended newline).
 
-**How to fix:**
+### How to fix
 
 - Verify that your Lokalise project ID is correct and contains no typos, spaces, or hidden characters. You can find the ID in the [project settings](https://docs.lokalise.com/en/articles/2136085-project-settings#general).
 - Make sure you’re passing the project ID through secrets/variables correctly.
@@ -168,7 +168,7 @@ project_id: "123.abc:develop"
 
 ## "Invalid X-Api-Token header" when downloading translations
 
-**Typical symptom:**
+### Typical symptom
 
 ```
 Starting download from Lokalise
@@ -176,7 +176,7 @@ Error: download failed: fetch bundle: request (attempt 1): Invalid `X-Api-Token`
 Error: lokalise_download script failed with exit code 1
 ```
 
-**Most likely cause:**
+### Most likely cause
 
 Your [Lokalise API token](https://docs.lokalise.com/en/articles/1929556-api-and-ota-tokens#h_53740da0eb) passed via the `api_token` input is either:
 
@@ -184,7 +184,7 @@ Your [Lokalise API token](https://docs.lokalise.com/en/articles/1929556-api-and-
 - passed incorrectly from your secrets,
 - expired or revoked.
 
-**How to fix:**
+### How to fix
 
 - Make sure your Lokalise API token has at least **read** permissions.
 - API tokens are **per-user**, so verify that the user who generated this token has the required [project permissions](https://docs.lokalise.com/en/articles/1400623-contributors#h_afc74009aa). They must have at least **Download files** permission.
@@ -202,7 +202,7 @@ api_token: ${{ secrets.LOKALISE_API_TOKEN }}
 
 ## "Bad credentials" when creating/updating PR
 
-**Typical symptom:**
+### Typical symptom
 
 ```
 Failed to create or update pull request: Bad credentials
@@ -210,7 +210,7 @@ Commit created but no PR exists (unexpected).
 Error: Process completed with exit code 1.
 ```
 
-**Most likely cause:**
+### Most likely cause
 
 You’re using a custom personal access token (`custom_github_token` input) that is either:
 
@@ -218,7 +218,7 @@ You’re using a custom personal access token (`custom_github_token` input) that
 - passed incorrectly from your secrets,
 - expired or has been revoked
 
-**How to fix:**
+### How to fix
 
 - Make sure your PAT is configured with read and write access to: Contents and Pull requests within your repo.
   + _For fine-grained tokens, these are separate resources in the repo permissions UI. For classic tokens, this usually means the repo scope._
