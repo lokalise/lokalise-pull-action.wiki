@@ -126,6 +126,20 @@ If filtering is enabled, try to disable it temporarily:
 
 Then re-run the action. If the download **succeeds** without filters, you’ve confirmed the issue is caused by your filters. Re-enable them one by one and re-run to identify which specific filter is excluding all keys.
 
+## I'm using Gettext (PO) and the PR is opened when only revisition date is changed
+
+**Typical symptom:**
+
+You are using Gettext (PO files), the action opens pull requests when no translations have been changed and the only difference is the "revision date".
+
+**Most likely cause:**
+
+The action cannot "understand" if the change is relevant or not. Once the file is changed, it will be added to a PR, even if the translations are not modified.
+
+**How to fix:**
+
+Please [refer to the following discussion](https://github.com/lokalise/lokalise-pull-action/issues/9#issuecomment-2578225342) to find a potential solution.
+
 # Authorization/Authentication
 
 ## "Forbidden" when downloading translations
