@@ -38,7 +38,10 @@ Carefully check:
 - **Folder and file naming**  
   Are there any unexpected characters in names? Are any files missing?
 
-Also make sure you’re assigning filenames to your keys on Lokalise correctly, as explained in the [README](https://github.com/lokalise/lokalise-pull-action?tab=readme-ov-file#filenames-and-directory-structure). **Issues with bundle structure and filenames are the most common cause of this problem.**
+Also make sure you’re assigning filenames to your keys on Lokalise correctly, as explained in the [README](https://github.com/lokalise/lokalise-pull-action?tab=readme-ov-file#filenames-and-directory-structure). **Issues with bundle structure and filenames are the most common cause of this problem.** For example, if you are storing translations under `locales/en/common.json`, `locales/fr/app.json`, etc., then:
+
+- Use `locales` as the `translations_path`
+- Make sure the filenames assigned to your keys on Lokalise contain the `%LANG_ISO%` placeholder: `locales/%LANG_ISO%/common.json`.
 
 #### Check important action inputs
 
